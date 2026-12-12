@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Christmas Eve — 3D Particle Cinema</title>
+  <!-- 外部字体（非必需，断网时自动降级为系统等宽与手写衬线字体） -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./style.css" />
+  <!-- Three.js 外部依赖映射 -->
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="app">
+    <!-- 16:9 电影感主舞台 -->
+    <div id="stage-wrapper">
+      <div id="stage">
+        <!-- WebGL 3D 渲染画布 -->
+        <canvas id="webgl-canvas"></canvas>
+
+        <!-- 暗角与电影胶片质感遮罩 -->
+        <div class="vignette-overlay"></div>
+
+        <!-- 左侧极简代码编辑器面板 -->
+        <aside id="code-panel" aria-label="Animation Timeline Code">
+          <div class="code-header">
+            <span class="file-name">xmas.js</span>
+            <span class="header-line"></span>
+          </div>
+          <div id="code-lines" class="code-body"></div>
+        </aside>
+
+        <!-- 右侧手写祝福辅助定位/降级层（主视觉由 Three.js 金色粒子渲染） -->
+        <div id="greeting-anchor" aria-hidden="true"></div>
+
+        <!-- 顶部右上角极简控制栏（对应视频右上角控件位置） -->
+        <header id="controls">
+          <button id="btn-mute" class="ctrl-btn" type="button" title="开启/关闭氛围音效">
+            <span id="mute-label">静音</span>
+          </button>
+          <button id="btn-pause" class="ctrl-btn" type="button" title="暂停/继续">
+            <span id="pause-label">暂停</span>
+          </button>
+          <button id="btn-replay" class="ctrl-btn" type="button" title="重新播放">
+            <span>重播</span>
+          </button>
+        </header>
+
+        <!-- 底部极细进度指示条（可点击跳转时间轴调试） -->
+        <div id="timeline-bar" title="点击跳转时间进度">
+          <div id="timeline-progress"></div>
+        </div>
+
+        <!-- 资源或 WebGL 加载失败时的可见错误提示 -->
+        <div id="error-banner" class="hidden" role="alert">
+          <div class="error-card">
+            <h3>渲染引擎加载提示</h3>
+            <p id="error-message">正在初始化 WebGL 粒子舞台...</p>
+            <button type="button" onclick="location.reload()">刷新重试</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="./main.js"></script>
+</body>
+</html>
